@@ -2,6 +2,7 @@
 
 from .base import BaseCheck
 from .cookies import CookiesCheck
+from .email_security import EmailSecurityCheck
 from .headers import SecurityHeadersCheck
 from .info_leak import InfoLeakCheck
 from .sensitive_files import SensitiveFilesCheck
@@ -13,9 +14,7 @@ ALL_CHECKS: list[BaseCheck] = [
     CookiesCheck(),
     InfoLeakCheck(),
     SensitiveFilesCheck(),
-    # Kolejne moduły (plan):
-    # JsLibrariesCheck(),      – przestarzałe biblioteki JS (retire.js)
-    # EmailSecurityCheck(),    – rekordy SPF i DMARC
+    EmailSecurityCheck(),
 ]
 
 __all__ = ["ALL_CHECKS", "BaseCheck"]
