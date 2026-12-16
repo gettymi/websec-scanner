@@ -1,5 +1,5 @@
 services:
-  backend:
+  scanner:
     build: ./backend
     ports:
       - "8000:8000"
@@ -9,8 +9,9 @@ services:
     restart: unless-stopped
 
   # Środowisko testowe z celowo podatną aplikacją – skanuj ją zamiast cudzych stron.
-  # Uruchom: docker compose --profile lab up
-  # i ustaw ALLOW_PRIVATE_TARGETS=true w .env, a potem skanuj http://juice-shop:3000
+  # 1. W pliku .env ustaw ALLOW_PRIVATE_TARGETS=true
+  # 2. Uruchom: docker compose --profile lab up --build
+  # 3. Na http://localhost:8000 wpisz adres: http://juice-shop:3000
   juice-shop:
     image: bkimminich/juice-shop
     profiles: ["lab"]
