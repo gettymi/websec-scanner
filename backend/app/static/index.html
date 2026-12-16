@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSec Scanner – sprawdź zabezpieczenia swojej strony</title>
+  <meta name="description" content="Bezpłatny, pasywny przegląd podstawowych zabezpieczeń strony internetowej z oceną A–F i instrukcją naprawy.">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="brand">WebSec Scanner</p>
+      <h1>Przegląd techniczny Twojej strony</h1>
+      <p class="lead">Sprawdzamy certyfikat, nagłówki, ciasteczka, odsłonięte pliki i ochronę poczty.
+        Dostajesz ocenę A–F i listę poprawek, od najważniejszej.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="scan-form" class="scan-form" novalidate>
+      <label for="url" class="field-label">Adres strony</label>
+      <div class="field-row">
+        <input id="url" name="url" type="text" inputmode="url" autocomplete="url"
+               placeholder="np. mojakawiarnia.pl" required maxlength="2048" spellcheck="false">
+        <button id="submit" type="submit">Sprawdź stronę</button>
+      </div>
+      <label class="consent">
+        <input id="consent" type="checkbox" required>
+        <span>Sprawdzam własną stronę albo mam zgodę jej właściciela.</span>
+      </label>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </form>
+
+    <section id="progress" class="progress" hidden aria-live="polite">
+      <p>Sprawdzam <strong id="progress-host"></strong>. To zwykle trwa kilkanaście sekund.</p>
+      <div class="progress-bar" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section id="report" class="report" hidden aria-labelledby="report-title">
+      <h2 id="report-title" class="visually-hidden">Wynik</h2>
+
+      <div class="verdict">
+        <ol class="energy" id="energy" aria-label="Skala ocen od A do F"></ol>
+        <div class="verdict-text">
+          <p class="verdict-site" id="verdict-site"></p>
+          <p class="verdict-grade" id="verdict-grade"></p>
+          <p class="verdict-summary" id="verdict-summary"></p>
+          <p class="verdict-meta" id="verdict-meta"></p>
+        </div>
+      </div>
+
+      <div id="fixes-block">
+        <h3>Co naprawić, po kolei</h3>
+        <p class="hint">Zacznij od góry: na początku są problemy, które najbardziej obniżają ocenę.</p>
+        <ol class="fixes" id="fixes"></ol>
+      </div>
+
+      <p id="all-good" class="all-good" hidden>Nie znaleźliśmy nic do poprawy. Sprawdzaj stronę co kilka miesięcy, na przykład po aktualizacji.</p>
+
+      <details class="passed" id="passed-block">
+        <summary id="passed-summary"></summary>
+        <ul class="passed-list" id="passed"></ul>
+      </details>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">Jak to działa</h2>
+      <p>Skaner zachowuje się jak zwykły odwiedzający: otwiera stronę główną, sprawdza kilka znanych
+        adresów plików i odpytuje DNS o rekordy poczty. Nie próbuje się włamać, nie skanuje portów
+        i nie obciąża serwera.</p>
+      <p>Wynik to szybki przegląd, a nie pełny audyt bezpieczeństwa. Jeśli strona przyjmuje płatności
+        lub dane klientów, warto zlecić profesjonalne testy.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>WebSec Scanner to projekt open source. Dla programistów: <a href="/docs">dokumentacja API</a>.</p>
+  </footer>
+
+  <template id="fix-template">
+    <li class="fix">
+      <div class="fix-head">
+        <span class="tag"></span>
+        <h4 class="fix-title"></h4>
+      </div>
+      <p class="fix-module"></p>
+      <p class="fix-desc"></p>
+      <div class="fix-how">
+        <p class="fix-how-label">Jak naprawić</p>
+        <p class="fix-rec"></p>
+      </div>
+      <p class="fix-evidence"></p>
+    </li>
+  </template>
+</body>
+</html>

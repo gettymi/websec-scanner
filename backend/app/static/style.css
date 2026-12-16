@@ -1,0 +1,368 @@
+/* Czcionki serwowane lokalnie: strona nie łączy się z zewnętrznymi serwerami. */
+@font-face {
+  font-family: "Barlow"; font-weight: 400; font-display: swap;
+  src: url("/static/fonts/barlow-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Barlow"; font-weight: 400; font-display: swap;
+  src: url("/static/fonts/barlow-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow"; font-weight: 600; font-display: swap;
+  src: url("/static/fonts/barlow-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Barlow"; font-weight: 600; font-display: swap;
+  src: url("/static/fonts/barlow-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed"; font-weight: 600; font-display: swap;
+  src: url("/static/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Barlow Condensed"; font-weight: 600; font-display: swap;
+  src: url("/static/fonts/barlow-condensed-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Barlow Condensed"; font-weight: 700; font-display: swap;
+  src: url("/static/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Barlow Condensed"; font-weight: 700; font-display: swap;
+  src: url("/static/fonts/barlow-condensed-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --ink: #17252e;
+  --ink-soft: #4d5c66;
+  --line: #d5dce0;
+  --page: #eef2f3;
+  --panel: #ffffff;
+  --focus: #1d5fa8;
+
+  /* Kolory etykiety energetycznej – tylko dla skali ocen i wag problemów */
+  --grade-a: #00924a;
+  --grade-b: #5fae32;
+  --grade-c: #c2c400;
+  --grade-d: #f2a200;
+  --grade-f: #d7261e;
+
+  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 var(--body);
+}
+
+a { color: var(--focus); }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* --- Nagłówek --- */
+.masthead {
+  background: var(--ink);
+  color: #fff;
+  padding: 2.25rem 0 4.5rem;
+}
+.brand {
+  margin: 0 0 1.5rem;
+  font: 700 1.125rem/1 var(--display);
+  letter-spacing: 0.02em;
+  color: #b9c7cf;
+}
+.masthead h1 {
+  margin: 0;
+  font: 700 clamp(2.25rem, 6vw, 3.5rem)/1.02 var(--display);
+  letter-spacing: -0.01em;
+  max-width: 18ch;
+}
+.lead {
+  margin: 1rem 0 0;
+  max-width: 38rem;
+  color: #d6e0e5;
+}
+
+/* --- Formularz --- */
+.scan-form {
+  margin-top: -2.75rem;
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 0 var(--line), 0 12px 32px -20px rgba(23, 37, 46, 0.5);
+}
+.field-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+}
+.field-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.field-row input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.125rem;
+  padding: 0.7rem 0.85rem;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+}
+.field-row input:focus-visible { outline: none; border-color: var(--focus); }
+button {
+  flex: 0 0 auto;
+  font: 700 1.25rem/1 var(--display);
+  letter-spacing: 0.01em;
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: #2a3d49; }
+button:disabled { background: var(--ink-soft); cursor: progress; }
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.consent input { width: 1.15rem; height: 1.15rem; margin: 0.2rem 0 0; accent-color: var(--ink); flex: none; }
+
+.form-error {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border-left: 4px solid var(--grade-f);
+  background: #fbeceb;
+}
+
+/* --- Postęp --- */
+.progress { margin-top: 2rem; }
+.progress p { margin: 0 0 0.6rem; }
+.progress-bar {
+  height: 6px; background: var(--line); border-radius: 3px; overflow: hidden;
+}
+.progress-bar span {
+  display: block; height: 100%; width: 35%;
+  background: var(--ink);
+  animation: slide 1.2s ease-in-out infinite;
+}
+@keyframes slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+
+/* --- Wynik: etykieta energetyczna --- */
+.report { margin-top: 2.5rem; }
+
+.verdict {
+  display: grid;
+  grid-template-columns: minmax(14rem, 20rem) 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 1.5rem;
+}
+
+.energy {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+.energy li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2.5rem;
+}
+.bar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 0.7rem;
+  color: #fff;
+  font: 700 1.6rem/1 var(--display);
+  clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+.energy li:nth-child(1) .bar { width: 40%; background: var(--grade-a); }
+.energy li:nth-child(2) .bar { width: 52%; background: var(--grade-b); }
+.energy li:nth-child(3) .bar { width: 64%; background: var(--grade-c); color: var(--ink); text-shadow: none; }
+.energy li:nth-child(4) .bar { width: 76%; background: var(--grade-d); color: var(--ink); text-shadow: none; }
+.energy li:nth-child(5) .bar { width: 88%; background: var(--grade-f); }
+
+.energy li:not(.is-current) .bar { opacity: 0.4; }
+
+.pointer {
+  margin-left: auto;
+  height: 2.5rem;
+  min-width: 3.4rem;
+  padding: 0 0.55rem 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--ink);
+  color: #fff;
+  font: 700 1.9rem/1 var(--display);
+  clip-path: polygon(0.9rem 0, 100% 0, 100% 100%, 0.9rem 100%, 0 50%);
+  animation: point-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes point-in {
+  from { transform: translateX(1.5rem); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.verdict-site {
+  margin: 0;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.verdict-grade {
+  margin: 0.15rem 0 0.4rem;
+  font: 700 clamp(2rem, 5vw, 2.75rem)/1.05 var(--display);
+}
+.verdict-summary { margin: 0; font-size: 1.125rem; }
+.verdict-meta { margin: 0.6rem 0 0; color: var(--ink-soft); font-size: 0.9375rem; }
+
+/* --- Lista poprawek --- */
+.report h3 {
+  margin: 2.5rem 0 0.25rem;
+  font: 700 1.75rem/1.1 var(--display);
+}
+.hint { margin: 0 0 1rem; color: var(--ink-soft); }
+
+.fixes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: fix;
+}
+.fix {
+  counter-increment: fix;
+  position: relative;
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 1.1rem 1.25rem 1.1rem 3.6rem;
+  margin-bottom: 0.75rem;
+  border-left: 6px solid var(--sev, var(--line));
+}
+.fix::before {
+  content: counter(fix);
+  position: absolute;
+  left: 1.1rem;
+  top: 1rem;
+  font: 700 1.75rem/1 var(--display);
+  color: var(--ink-soft);
+}
+.fix[data-sev="critical"] { --sev: var(--grade-f); }
+.fix[data-sev="high"] { --sev: #ec6a12; }
+.fix[data-sev="medium"] { --sev: var(--grade-d); }
+.fix[data-sev="low"], .fix[data-sev="info"] { --sev: var(--grade-c); }
+
+.fix-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.6rem; }
+.fix-title { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.tag {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.05rem 0.5rem;
+  border-radius: 3px;
+  background: var(--sev);
+  color: #fff;
+}
+.fix[data-sev="medium"] .tag,
+.fix[data-sev="low"] .tag,
+.fix[data-sev="info"] .tag { color: var(--ink); }
+
+.fix-module { margin: 0.1rem 0 0.5rem; color: var(--ink-soft); font-size: 0.9375rem; }
+.fix-desc { margin: 0 0 0.75rem; max-width: 42rem; }
+.fix-how {
+  background: var(--page);
+  border-radius: 4px;
+  padding: 0.65rem 0.85rem;
+  max-width: 42rem;
+}
+.fix-how-label { margin: 0 0 0.15rem; font-weight: 600; }
+.fix-rec { margin: 0; }
+.fix-evidence {
+  margin: 0.65rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.all-good {
+  margin: 2rem 0 0;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border-left: 6px solid var(--grade-a);
+  border-radius: 6px;
+}
+
+/* --- Co jest w porządku --- */
+.passed {
+  margin-top: 1.5rem;
+  background: var(--panel);
+  border-radius: 6px;
+  padding: 0.9rem 1.25rem;
+}
+.passed summary { cursor: pointer; font-weight: 600; }
+.passed-list { margin: 0.75rem 0 0.25rem; padding-left: 1.25rem; }
+.passed-list li { margin-bottom: 0.4rem; }
+.passed-list .muted { color: var(--ink-soft); }
+
+/* --- O skanerze, stopka --- */
+.about { margin: 3.5rem 0 0; max-width: 42rem; }
+.about h2 { margin: 0 0 0.5rem; font: 700 1.5rem/1.1 var(--display); }
+.about p { color: var(--ink-soft); }
+.footer { padding-top: 1.5rem; padding-bottom: 2.5rem; color: var(--ink-soft); font-size: 0.9375rem; }
+
+@media (max-width: 40rem) {
+  .verdict { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.1rem; }
+  .fix { padding-left: 3rem; padding-right: 1rem; }
+  .fix::before { left: 0.85rem; }
+  button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pointer, .progress-bar span { animation: none; }
+}
