@@ -1,9 +1,9 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from app.checks.tls import evaluate_expiry, evaluate_tls_version
 from app.models import Severity, Status
 
-NOW = datetime(2026, 10, 12, tzinfo=timezone.utc)
+NOW = datetime(2026, 10, 12, tzinfo=UTC)
 
 
 def test_expired_certificate_is_critical():

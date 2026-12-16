@@ -2,12 +2,12 @@
 
 from dataclasses import dataclass, field
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field
 
 
-class Severity(str, Enum):
+class Severity(StrEnum):
     INFO = "info"
     LOW = "low"
     MEDIUM = "medium"
@@ -15,7 +15,7 @@ class Severity(str, Enum):
     CRITICAL = "critical"
 
 
-class Status(str, Enum):
+class Status(StrEnum):
     INFO = "info"    # informacja neutralna, nie wpływa na ocenę
     PASS = "pass"    # wszystko w porządku
     WARN = "warn"    # do poprawy, ale nie krytyczne

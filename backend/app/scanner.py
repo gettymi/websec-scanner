@@ -3,7 +3,7 @@
 import asyncio
 import logging
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 
@@ -89,7 +89,7 @@ async def _run_check(check: BaseCheck, ctx: ScanContext) -> CheckResult:
 
 
 async def run_scan(raw_url: str, checks: list[BaseCheck] | None = None) -> ScanReport:
-    started_at = datetime.now(timezone.utc)
+    started_at = datetime.now(UTC)
     start = time.perf_counter()
 
     url = normalize_url(raw_url)

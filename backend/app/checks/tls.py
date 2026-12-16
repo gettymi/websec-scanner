@@ -12,7 +12,7 @@ import asyncio
 import socket
 import ssl
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
 import httpx
@@ -54,7 +54,7 @@ def fetch_tls_info(host: str, port: int, timeout: float) -> TlsInfo:
     not_after = None
     if cert.get("notAfter"):
         not_after = datetime.fromtimestamp(
-            ssl.cert_time_to_seconds(cert["notAfter"]), tz=timezone.utc
+            ssl.cert_time_to_seconds(cert["notAfter"]), tz=UTC
         )
     return TlsInfo(
         version=version,
@@ -65,7 +65,7 @@ def fetch_tls_info(host: str, port: int, timeout: float) -> TlsInfo:
 
 
 def evaluate_expiry(not_after: datetime, now: datetime | None = None) -> Finding:
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     days_left = (not_after - now).days
     fid, title = "tls-expiry", "Ważność certyfikatu"
     evidence = f"Wygasa: {not_after:%Y-%m-%d}"
@@ -75,7 +75,8 @@ def evaluate_expiry(not_after: datetime, now: datetime | None = None) -> Finding
             id=fid, title=title, status=Status.FAIL, severity=Severity.CRITICAL,
             description=f"Certyfikat wygasł {abs(days_left)} dni temu. Przeglądarki wyświetlają "
                         "ostrzeżenie i większość odwiedzających opuści stronę.",
-            recommendation="Natychmiast odnów certyfikat (np. darmowy Let's Encrypt z automatycznym odnawianiem).",
+            recommendation="Natychmiast odnów certyfikat (np. darmowy Let's Encrypt "
+                           "z automatycznym odnawianiem).",
             evidence=evidence,
         )
     if days_left <= 14:
@@ -138,7 +139,8 @@ async def check_http_redirect(hostname: str) -> Finding:
     except (httpx.HTTPError, UnsafeTargetError) as exc:
         return Finding(
             id=fid, title=title, status=Status.INFO, severity=Severity.INFO,
-            description="Nie udało się sprawdzić wersji http:// strony (port 80 może być zamknięty – to w porządku).",
+            description="Nie udało się sprawdzić wersji http:// strony "
+                        "(port 80 może być zamknięty – to w porządku).",
             evidence=str(exc)[:200],
         )
 
@@ -185,7 +187,7 @@ class TlsCheck(BaseCheck):
                 recommendation="Włącz TLS 1.2 i 1.3 w konfiguracji serwera.",
                 evidence=str(exc)[:200],
             )]
-        except (ConnectionError, TimeoutError, socket.timeout, OSError) as exc:
+        except (ConnectionError, TimeoutError, OSError) as exc:
             # Brak HTTPS ma znaczenie tylko wtedy, gdy strona działa wyłącznie po HTTP
             if not ctx.is_https:
                 return [_no_https_finding(f"{host}:{port} – {exc}")]
@@ -214,7 +216,8 @@ class TlsCheck(BaseCheck):
             findings.append(Finding(
                 id="https-redirect", title="Przekierowanie HTTP → HTTPS", status=Status.FAIL,
                 severity=Severity.MEDIUM,
-                description="Serwer obsługuje HTTPS, ale strona otwiera się przez http:// bez przekierowania.",
+                description="Serwer obsługuje HTTPS, ale strona otwiera się przez http:// "
+                            "bez przekierowania.",
                 recommendation="Skonfiguruj stałe przekierowanie (301) z http:// na https://.",
                 evidence=ctx.final_url,
             ))
