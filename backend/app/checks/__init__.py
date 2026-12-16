@@ -4,6 +4,7 @@ from .base import BaseCheck
 from .cookies import CookiesCheck
 from .headers import SecurityHeadersCheck
 from .info_leak import InfoLeakCheck
+from .sensitive_files import SensitiveFilesCheck
 from .tls import TlsCheck
 
 ALL_CHECKS: list[BaseCheck] = [
@@ -11,8 +12,8 @@ ALL_CHECKS: list[BaseCheck] = [
     SecurityHeadersCheck(),
     CookiesCheck(),
     InfoLeakCheck(),
+    SensitiveFilesCheck(),
     # Kolejne moduły (plan):
-    # SensitiveFilesCheck(),   – /.git/, /.env, kopie zapasowe
     # JsLibrariesCheck(),      – przestarzałe biblioteki JS (retire.js)
     # EmailSecurityCheck(),    – rekordy SPF i DMARC
 ]
